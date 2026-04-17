@@ -1,0 +1,87 @@
+### Configuración Personal de Maximo - Fedora Sway ###
+
+### 1. Variables y Apariencia ###
+set $mod Mod4
+set $term foot
+set $menu fuzzel
+
+# Fondo de pantalla
+exec_always swaybg -i /home/uri/Imágenes/fedora-workstation/1.webp -m fill
+
+# Bordes y Gaps al estilo Max Clean
+default_border none
+default_floating_border none
+font pango:monospace 11
+titlebar_padding 1
+titlebar_border_thickness 0
+
+# Gaps (espacio entre ventanas)
+gaps inner 2
+gaps outer 0
+
+# Opcional: Que el gap desaparezca si hay una sola ventana
+smart_gaps on
+
+# IMPORTANTE: Esto evita que las ventanas se activen solo al pasar el mouse
+# (Soluciona que Fuzzel se cierre solo)
+focus_follows_mouse no
+
+output HDMI-A-1 scale 1
+
+### 2. Teclado Español (Latam) ###
+input type:keyboard {
+    xkb_layout "latam"
+    }
+
+### 3. Inicio Automático ###
+exec --no-startup-id waybar
+exec --no-startup-id mako
+
+
+### 4. Atajos (Bindings) ###
+    bindsym $mod+Return exec $term
+    bindsym $mod+d exec $menu
+    bindsym $mod+q kill
+    bindsym $mod+Shift+c reload
+    bindsym $mod+Shift+e exec swaynag -t warning -m '¿Salir?' -B 'Sí' 'swaymsg exit'
+
+    # Movimiento (Flechas y HJKL)
+    bindsym $mod+Left focus left
+    bindsym $mod+Down focus down
+    bindsym $mod+Up focus up
+    bindsym $mod+Right focus right
+    bindsym $mod+h focus left
+    bindsym $mod+j focus down
+    bindsym $mod+k focus up
+    bindsym $mod+l focus right
+
+    # Mover ventanas
+    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+Down move down
+    bindsym $mod+Shift+Up move up
+    bindsym $mod+Shift+Right move right
+    bindsym $mod+Shift+h move left
+    bindsym $mod+Shift+j move down
+    bindsym $mod+Shift+k move up
+    bindsym $mod+Shift+l move right
+
+    # Layouts
+    bindsym $mod+b splith
+    bindsym $mod+v splitv
+    bindsym $mod+s layout stacking
+    bindsym $mod+w layout tabbed
+    bindsym $mod+e layout toggle split
+    bindsym $mod+f fullscreen
+    bindsym $mod+Shift+space floating toggle
+    bindsym $mod+space focus mode_toggle
+
+### 5. Workspaces ###
+    bindsym $mod+1 workspace number 1
+    bindsym $mod+2 workspace number 2
+    bindsym $mod+3 workspace number 3
+    bindsym $mod+4 workspace number 4
+    bindsym $mod+5 workspace number 5
+    bindsym $mod+Shift+1 move container to workspace number 1
+    bindsym $mod+Shift+2 move container to workspace number 2
+    bindsym $mod+Shift+3 move container to workspace number 3
+    bindsym $mod+Shift+4 move container to workspace number 4

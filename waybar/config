@@ -1,0 +1,41 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 4,
+    "modules-left": ["sway/workspaces", "sway/window"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "battery", "custom/power","custom/theme"],
+
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}"
+    },
+    "clock": {
+        "format": "{:%H:%M  |  %d/%m}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt>{calendar}</tt>"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% Bat",
+        "format-charging": "{capacity}% Cargando"
+    },
+    "pulseaudio": {
+        "format": "{volume}% Vol",
+        "format-muted": "Silencio"
+    },
+    "custom/power": {
+        "format": " SALIR ",
+        "tooltip": false,
+        "on-click": "swaynag -t warning -m '¿Cerrar sesión?' -B 'Sí, salir' 'swaymsg exit'"
+    },
+    "custom/theme": {
+    "format": " 🌗 ",
+    "on-click": "~/.local/bin/toggle-theme.sh",
+    "tooltip": false
+    }
+}

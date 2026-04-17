@@ -1,0 +1,51 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Mono", "Font Awesome 6 Free";
+    font-size: 15px;
+    min-height: 0;
+}
+
+window#waybar {
+    /* El 0.6 es la transparencia de la barra (60% sólida) */
+    background: rgba(30, 30, 46, 0.6); 
+    color: #ffffff;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+/* Modificamos los módulos (las "pastillas") */
+#workspaces, #clock, #battery, #pulseaudio {
+    /* Usamos un fondo semi-transparente para que no sea un bloque negro sólido */
+    background: rgba(49, 50, 68, 0.8); 
+    padding: 2px 12px;
+    margin: 4px 3px;
+    border-radius: 10px;
+    /* Esto hace que los iconos/texto "brillen" más */
+    color: #cdd6f4; 
+}
+#clock, #battery, #pulseaudio {
+    font-weight: bold;
+    color: #ffffff; /* Blanco puro para que resalte del fondo */
+}
+
+#workspaces button {
+    padding: 0 8px;
+    font-size: 16px; /* Los iconos de escritorio suelen verse mejor un toque más grandes */
+}
+
+#workspaces button.focused {
+    background: #89b4fa;
+    color: #11111b; /* Texto oscuro sobre fondo claro para contraste */
+    border-radius: 8px;
+}
+
+
+#custom-power {
+    background: #f38ba8;
+    color: #1e1e2e;
+    padding: 0 8px;
+    margin: 2px 5px;
+    border-radius: 8px;
+    font-weight: bold;
+}
